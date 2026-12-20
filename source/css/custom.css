@@ -1,0 +1,182 @@
+:root {
+  --ui-deep: #04151c;
+  --ui-panel: rgba(8, 38, 50, .62);
+  --ui-cyan: #62e8ff;
+  --ui-blue: #1a8cff;
+  --ui-line: rgba(120, 230, 255, .35);
+}
+
+
+.prism-card {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    rgba(10, 48, 64, .78),
+    rgba(4, 22, 30, .38)
+  );
+
+  border: 1px solid var(--ui-line);
+  border-radius: 4px;
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, .45),
+    inset 0 0 24px rgba(0, 190, 255, .08);
+
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+
+
+.prism-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(120, 240, 255, .10) 35%,
+    transparent 55%
+  );
+
+  mix-blend-mode: screen;
+}
+
+
+.prism-card {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+
+.prism-card::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 10px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ui-cyan),
+    transparent
+  );
+
+  opacity: .7;
+}
+
+
+#aside-content .card-widget,
+.recent-post-item {
+  background: linear-gradient(135deg, rgba(10, 48, 64, .78), rgba(4, 22, 30, .38));
+  border: 1px solid rgba(120, 230, 255, .35);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45),
+    inset 0 0 24px rgba(0, 190, 255, .08);
+}
+
+@media (max-width: 768px) {
+  .prism-card {
+    backdrop-filter: blur(8px);
+  }
+}
+/* ===== Prism dynamic UI ===== */
+#aside-content .card-widget,
+.recent-post-item {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  background:
+    radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(98, 232, 255, .16),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(10, 48, 64, .78),
+      rgba(4, 22, 30, .42)
+    );
+  border-color: rgba(120, 230, 255, .35);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+#aside-content .card-widget::before,
+.recent-post-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(120, 240, 255, .12) 46%,
+    transparent 64%
+  );
+  background-size: 220% 100%;
+  animation: prismShine 8s linear infinite;
+  mix-blend-mode: screen;
+}
+
+#aside-content .card-widget > *,
+.recent-post-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+#aside-content .card-widget:hover,
+.recent-post-item:hover {
+  border-color: rgba(150, 245, 255, .65);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, .5),
+    0 0 24px rgba(60, 210, 255, .12),
+    inset 0 0 28px rgba(0, 190, 255, .12);
+}
+
+#page-header.full_page {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(98, 232, 255, .16), transparent 36%),
+    linear-gradient(135deg, #04151c 0%, #0a2d3a 55%, #061d28 100%);
+  background-size: 180% 180%, 100% 100%;
+  animation: prismDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes prismShine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes prismDrift {
+  from { background-position: 0% 0%, 0 0; }
+  to { background-position: 100% 100%, 0 0; }
+}
+
+@media (max-width: 768px) {
+  #aside-content .card-widget,
+  .recent-post-item {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .card-widget::before,
+  .recent-post-item::before,
+  #page-header.full_page {
+    animation: none;
+  }
+}
