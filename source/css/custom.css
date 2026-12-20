@@ -180,3 +180,54 @@
     animation: none;
   }
 }
+
+/* ===== Prism readability ===== */
+:root {
+  --ui-text: #eafcff;
+  --ui-muted: #b8dbe0;
+  --ui-cyan: #7ef5ff;
+  --ui-gold: #ffd166;
+}
+
+#aside-content .card-widget {
+  color: var(--ui-text);
+  background:
+    radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(98, 232, 255, .16),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(4, 24, 32, .94),
+      rgba(3, 16, 23, .86)
+    );
+}
+
+#aside-content .card-widget .item-headline {
+  color: var(--ui-cyan);
+}
+
+#aside-content .card-widget .card-content,
+#aside-content .card-widget a,
+#aside-content .card-widget .card-info-data-item .headline {
+  color: var(--ui-text);
+}
+
+#aside-content .card-widget a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(126, 245, 255, .55);
+}
+
+#aside-content .card-widget .length-num {
+  color: var(--ui-gold);
+}
+
+#footer {
+  background: #04151c;
+  color: var(--ui-muted);
+}
+
+#footer a {
+  color: var(--ui-cyan);
+}
