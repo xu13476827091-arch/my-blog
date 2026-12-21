@@ -293,7 +293,7 @@ aside:
       link: https://github.com/xu13476827091-arch?tab=repositories
   card_announcement:
     enable: true
-    content: 欢迎来到我的博客
+  content: 欢迎来到阳的个人博客
   card_recent_post:
     enable: true
     # If set 0 will show all
