@@ -1082,6 +1082,7 @@ inject:
     - <script src="/js/prism.js" defer></script>
     - <script src="/js/crystal.js" defer></script>
     - <script src="/js/nav-fix.js" defer></script>
+    - <script src="/js/guestbook.js" defer></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
