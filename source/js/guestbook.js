@@ -1,7 +1,7 @@
 (() => {
   const STORAGE_KEY = 'my-blog-guestbook-v1'
   const TOKEN_KEY = 'my-blog-guestbook-delete-tokens'
-  const API_URL = 'https://blog-guestbook.xu13476827091.workers.dev/api/guestbook'
+  const API_URL = '/api/guestbook'
   const isLocalPreview = ['localhost', '127.0.0.1'].includes(location.hostname)
   const recentPosts = document.getElementById('recent-posts')
   if (!recentPosts || document.querySelector('.home-guestbook')) return
