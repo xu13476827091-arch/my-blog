@@ -285,7 +285,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: 记录学习和练习技术
+    description: 记录学习和练习技术<br>个人电话：13476827091<br>常用电话：19927946532<br>QQ号：3555685997
     button:
       enable: true
       icon: fab fa-github

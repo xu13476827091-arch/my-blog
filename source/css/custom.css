@@ -970,3 +970,8 @@ textarea.guestbook-input {
     align-items: center;
   }
 }
+
+#aside-content .card-widget .author-info-description {
+  line-height: 1.9;
+  font-size: .92rem;
+}
