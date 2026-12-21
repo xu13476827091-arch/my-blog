@@ -231,3 +231,547 @@
 #footer a {
   color: var(--ui-cyan);
 }
+
+/* ===== Icy crystal experiment ===== */
+:root {
+  --ice-white: #eefeff;
+  --ice-line: rgba(225, 255, 255, .5);
+  --ice-deep: #041f29;
+}
+
+#page-header.full_page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(230, 255, 255, .30), transparent 48%),
+    radial-gradient(circle at 18% 78%, rgba(90, 225, 255, .18), transparent 46%),
+    linear-gradient(135deg, #061c26 0%, #0b3542 55%, #05151d 100%);
+  background-size: cover;
+  animation: prismDrift 18s ease-in-out infinite alternate;
+}
+
+#page-header.full_page #site-title,
+#page-header.full_page #site-subtitle {
+  text-shadow: 0 2px 22px rgba(0, 0, 0, .65);
+}
+
+#aside-content .card-widget,
+.recent-post-item {
+  background:
+    radial-gradient(
+      360px circle at var(--mx) var(--my),
+      rgba(225, 255, 255, .16),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(220, 252, 255, .15),
+      rgba(8, 42, 52, .72) 45%,
+      rgba(185, 242, 255, .07)
+    );
+  border: 1px solid var(--ice-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    inset 0 0 32px rgba(120, 235, 255, .14),
+    0 18px 48px rgba(0, 0, 0, .38);
+}
+
+#aside-content .card-widget .card-content,
+#aside-content .card-widget a,
+#aside-content .card-widget .card-info-data-item .headline,
+#aside-content .card-widget .item-headline {
+  color: var(--ice-white);
+}
+
+#aside-content .card-widget .item-headline {
+  color: #d8fbff;
+  letter-spacing: .04em;
+}
+
+#aside-content .card-widget a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(176, 244, 255, .75);
+}
+
+.recent-post-item .content,
+.recent-post-item .content a,
+.recent-post-item .post-meta-date,
+.recent-post-item .post-meta-categories {
+  color: var(--ice-white);
+}
+
+.recent-post-item .content a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(176, 244, 255, .75);
+}
+
+.recent-post-item {
+  border-top: 1px solid rgba(255, 255, 255, .38);
+}
+
+/* Keep the first screen closer to the crystal menu reference */
+#page-header.full_page {
+  height: 68vh;
+  min-height: 460px;
+  max-height: 720px;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page {
+    height: 56vh;
+    min-height: 380px;
+  }
+}
+
+/* Recent-post card needs higher specificity because theme CSS loads after custom.css */
+#recent-posts .recent-post-item {
+  background:
+    radial-gradient(
+      360px circle at var(--mx) var(--my),
+      rgba(225, 255, 255, .14),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(4, 24, 32, .94),
+      rgba(3, 16, 23, .86)
+    ) !important;
+  color: var(--ice-white);
+  border: 1px solid var(--ice-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 0 28px rgba(120, 235, 255, .10),
+    0 18px 48px rgba(0, 0, 0, .32);
+}
+
+#recent-posts .recent-post-item .article-title,
+#recent-posts .recent-post-item .content,
+#recent-posts .recent-post-item .article-meta-wrap,
+#recent-posts .recent-post-item .article-meta__categories {
+  color: var(--ice-white) !important;
+}
+
+#recent-posts .recent-post-item .content {
+  opacity: .82;
+}
+
+/* ===== Faceted crystal pass ===== */
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  border-radius: 0;
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+}
+
+#aside-content .card-widget::before,
+#recent-posts .recent-post-item::before {
+  background:
+    linear-gradient(120deg, transparent 0 44%, rgba(230, 255, 255, .10) 44% 45%, transparent 45%),
+    linear-gradient(55deg, transparent 0 66%, rgba(140, 240, 255, .08) 66% 67%, transparent 67%),
+    linear-gradient(150deg, transparent 0 58%, rgba(255, 255, 255, .06) 58% 59%, transparent 59%),
+    linear-gradient(115deg, transparent 28%, rgba(120, 240, 255, .12) 46%, transparent 64%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 220% 100%;
+  animation: prismShine 8s linear infinite;
+}
+
+#aside-content .card-widget::after,
+#recent-posts .recent-post-item::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  border: 1px solid rgba(230, 255, 255, .18);
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+  z-index: 1;
+}
+
+#page-header.full_page {
+  background:
+    linear-gradient(135deg, transparent 0 34%, rgba(230, 255, 255, .08) 34% 35%, transparent 35%),
+    linear-gradient(45deg, transparent 0 58%, rgba(120, 230, 255, .10) 58% 59%, transparent 59%),
+    radial-gradient(ellipse at 50% 0%, rgba(230, 255, 255, .32), transparent 48%),
+    radial-gradient(circle at 18% 78%, rgba(90, 225, 255, .20), transparent 46%),
+    linear-gradient(135deg, #061c26 0%, #0b3542 55%, #05151d 100%);
+}
+
+@media (max-width: 768px) {
+  #aside-content .card-widget,
+  #recent-posts .recent-post-item {
+    clip-path: polygon(
+      0 10px,
+      10px 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
+  }
+}
+
+/* ===== WebGL crystal background ===== */
+#page-header {
+  position: relative;
+  overflow: hidden;
+}
+
+#page-header.full_page {
+  background: #04151c;
+}
+
+#page-header > .crystal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#page-header > *:not(.crystal-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header > .crystal-canvas {
+    opacity: 1;
+  }
+}
+
+/* Hero fallback when WebGL is unavailable */
+#page-header.full_page {
+  background:
+    linear-gradient(135deg, transparent 0 34%, rgba(230, 255, 255, .08) 34% 35%, transparent 35%),
+    linear-gradient(45deg, transparent 0 58%, rgba(120, 230, 255, .10) 58% 59%, transparent 59%),
+    radial-gradient(ellipse at 50% 0%, rgba(230, 255, 255, .32), transparent 48%),
+    radial-gradient(circle at 18% 78%, rgba(90, 225, 255, .20), transparent 46%),
+    linear-gradient(135deg, #061c26 0%, #0b3542 55%, #05151d 100%);
+}
+
+/* Crystal title band closer to the game tooltip */
+#page-header.full_page #site-info {
+  text-align: center;
+}
+
+#page-header.full_page #site-title {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 18px 46px;
+  background:
+    linear-gradient(100deg, rgba(210, 238, 238, .26), rgba(30, 72, 78, .48) 50%, rgba(196, 231, 232, .18));
+  border: 1px solid rgba(230, 255, 255, .42);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 78%,
+    92% 100%,
+    0 100%
+  );
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 0 24px rgba(150, 240, 255, .12),
+    0 16px 40px rgba(0, 0, 0, .30);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .55);
+}
+
+#page-header.full_page #site-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 38%, rgba(230, 255, 255, .22) 38% 38.4%, transparent 38.4%),
+    linear-gradient(35deg, transparent 0 62%, rgba(160, 240, 255, .16) 62% 62.4%, transparent 62.4%),
+    linear-gradient(150deg, transparent 0 50%, rgba(255, 255, 255, .12) 50% 50.4%, transparent 50.4%);
+  opacity: .9;
+  animation: prismShine 7s linear infinite;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page #site-title {
+    padding: 14px 26px;
+  }
+}
+
+/* Lighten the crystal title band and add broad shard planes */
+#page-header.full_page #site-title {
+  background:
+    linear-gradient(105deg, rgba(220, 244, 244, .24) 0 20%, rgba(130, 180, 183, .26) 20% 46%, rgba(35, 85, 92, .50) 46% 100%),
+    linear-gradient(35deg, transparent 0 52%, rgba(210, 245, 245, .16) 52% 73%, transparent 73%);
+}
+
+#page-header.full_page #site-title::before {
+  background:
+    linear-gradient(115deg, transparent 0 34%, rgba(230, 255, 255, .22) 34% 34.4%, transparent 34.4%),
+    linear-gradient(35deg, transparent 0 58%, rgba(160, 240, 255, .16) 58% 58.4%, transparent 58.4%),
+    linear-gradient(150deg, transparent 0 48%, rgba(255, 255, 255, .13) 48% 48.4%, transparent 48.4%);
+  opacity: .85;
+}
+
+/* Public-domain Paris street behind the crystal shader */
+#page-header.full_page {
+  background:
+    linear-gradient(135deg, rgba(4, 20, 26, .32), rgba(4, 18, 24, .58)),
+    url('/img/paris-bg.jpg') center / cover no-repeat;
+}
+
+/* Keep the sidebar readable over the light glass */
+#aside-content .card-widget {
+  background:
+    radial-gradient(
+      340px circle at var(--mx) var(--my),
+      rgba(180, 240, 245, .16),
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(6, 32, 40, .92),
+      rgba(3, 18, 24, .86)
+    );
+}
+
+#aside-content .card-widget .author-info-name {
+  color: #f2ffff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+}
+
+#aside-content .card-widget .author-info-description {
+  color: #c4e5e9;
+}
+
+#aside-content .card-widget .site-data .headline {
+  color: #b8dbe0;
+}
+
+/* Animate the crystal facets inside the cards, not just the scanline */
+#aside-content .card-widget::before,
+#recent-posts .recent-post-item::before {
+  inset: -18%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation:
+    prismShine 8s linear infinite,
+    cardFacetMove 14s ease-in-out infinite alternate;
+}
+
+@keyframes cardFacetMove {
+  0% {
+    transform: translate3d(-1.4%, -1%, 0) rotate(-1.2deg) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0.8%, 1%, 0) rotate(0.8deg) scale(1.05);
+  }
+  100% {
+    transform: translate3d(1.4%, -0.6%, 0) rotate(1.2deg) scale(1.03);
+  }
+}
+
+#aside-content .card-widget:hover,
+#recent-posts .recent-post-item:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .card-widget::before,
+  #recent-posts .recent-post-item::before {
+    animation: none;
+  }
+  #aside-content .card-widget:hover,
+  #recent-posts .recent-post-item:hover {
+    transform: none;
+  }
+}
+
+/* Unify the hero band and cards: wide glass band, no visible border, large moving shards */
+#page-header.full_page #site-title {
+  display: block;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  clip-path: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  isolation: auto;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .68);
+}
+
+#page-header.full_page #site-title::before {
+  content: none;
+  animation: none;
+}
+
+#page-header.full_page #site-info {
+  top: 36% !important;
+  left: 50%;
+  width: min(760px, 84vw);
+  transform: translateX(-50%);
+  padding: 24px 30px;
+  background:
+    linear-gradient(110deg, rgba(215, 240, 240, .18) 0 24%, rgba(120, 160, 163, .25) 24% 44%, rgba(25, 65, 73, .58) 44% 72%, rgba(120, 170, 174, .20) 72% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 92% 100%, 0 100%);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  isolation: isolate;
+}
+
+#page-header.full_page #site-info::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(230, 255, 255, .20) 0 34%, transparent 34% 46%, rgba(30, 75, 82, .22) 46% 64%, transparent 64%),
+    linear-gradient(35deg, rgba(160, 240, 255, .12) 0 47%, transparent 47% 58%, rgba(255, 255, 255, .10) 58% 68%, transparent 68%);
+  animation: cardFacetMove 16s ease-in-out infinite alternate;
+}
+
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  border: 0 !important;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .36),
+    inset 0 0 30px rgba(140, 235, 245, .08) !important;
+  background:
+    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 250, 250, .14), transparent 58%),
+    linear-gradient(135deg, rgba(160, 205, 207, .24), rgba(20, 65, 74, .58) 48%, rgba(5, 30, 38, .72)) !important;
+}
+
+#aside-content .card-widget::after,
+#recent-posts .recent-post-item::after {
+  display: none;
+}
+
+#aside-content .card-widget::before,
+#recent-posts .recent-post-item::before {
+  background:
+    linear-gradient(115deg, rgba(230, 255, 255, .12) 0 22%, transparent 22% 47%, rgba(20, 70, 78, .30) 47% 64%, transparent 64%),
+    linear-gradient(35deg, rgba(170, 245, 255, .10) 0 38%, transparent 38% 62%, rgba(255, 255, 255, .08) 62% 75%, transparent 75%),
+    linear-gradient(120deg, transparent 0 43%, rgba(230, 255, 255, .45) 43% 43.2%, transparent 43.2%);
+  animation:
+    prismShine 8s linear infinite,
+    cardFacetMove 14s ease-in-out infinite alternate;
+}
+
+#aside-content .card-widget .author-info-name,
+#aside-content .card-widget .author-info-description,
+#aside-content .card-widget .site-data .headline,
+#recent-posts .recent-post-item .article-title,
+#recent-posts .recent-post-item .content {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page #site-info {
+    width: 88vw;
+    top: 34% !important;
+  }
+}
+
+/* Restore contrast while keeping the wide crystal band and shard layers */
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  background:
+    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 250, 250, .12), transparent 58%),
+    linear-gradient(135deg, rgba(70, 112, 118, .48), rgba(14, 48, 58, .76) 48%, rgba(4, 20, 28, .86)) !important;
+}
+
+#page-header.full_page #site-info {
+  background:
+    linear-gradient(110deg, rgba(210, 238, 238, .16) 0 24%, rgba(90, 130, 134, .38) 24% 44%, rgba(20, 60, 68, .66) 44% 72%, rgba(110, 160, 164, .26) 72% 100%);
+}
+
+/* Rectangular crystal cards with a soft restored border */
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  clip-path: none !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(170, 232, 238, .34) !important;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, .34),
+    0 0 22px rgba(110, 220, 235, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+
+#page-header.full_page #site-info {
+  clip-path: none !important;
+  border-radius: 10px;
+  border: 1px solid rgba(190, 240, 244, .32);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page #site-info {
+    border-radius: 8px;
+  }
+}
+
+/* Clip the animated shard layer to the title band */
+#page-header.full_page #site-info {
+  overflow: hidden;
+}
+
+/* Restore readable dark crystal cards after the rectangular border pass */
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  background:
+    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 250, 250, .11), transparent 58%),
+    linear-gradient(135deg, rgba(40, 82, 90, .78), rgba(10, 38, 48, .86) 48%, rgba(3, 18, 26, .92)) !important;
+}
+
+/* Use one crystal material for the title band and all cards */
+:root {
+  --crystal-card-bg:
+    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 250, 250, .11), transparent 58%),
+    linear-gradient(135deg, rgba(40, 82, 90, .78), rgba(10, 38, 48, .86) 48%, rgba(3, 18, 26, .92));
+  --crystal-card-facets:
+    linear-gradient(115deg, rgba(230, 255, 255, .12) 0 22%, transparent 22% 47%, rgba(20, 70, 78, .30) 47% 64%, transparent 64%),
+    linear-gradient(35deg, rgba(170, 245, 255, .10) 0 38%, transparent 38% 62%, rgba(255, 255, 255, .08) 62% 75%, transparent 75%),
+    linear-gradient(120deg, transparent 0 43%, rgba(230, 255, 255, .45) 43% 43.2%, transparent 43.2%);
+}
+
+#page-header.full_page #site-info,
+#aside-content .card-widget,
+#recent-posts .recent-post-item {
+  background: var(--crystal-card-bg) !important;
+  border: 1px solid rgba(170, 232, 238, .34) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, .34),
+    0 0 22px rgba(110, 220, 235, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+
+#page-header.full_page #site-info::before,
+#aside-content .card-widget::before,
+#recent-posts .recent-post-item::before {
+  inset: -18%;
+  background: var(--crystal-card-facets);
+  animation:
+    prismShine 8s linear infinite,
+    cardFacetMove 14s ease-in-out infinite alternate;
+}

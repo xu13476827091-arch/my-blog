@@ -5,7 +5,7 @@ tags:
   - ArkTS
   - DevEco
 categories:
-  - 学习记录
+  - 博客正文
 ---
 
 # ArkTS 第一周学习总结：从变量、数组到 DevEco 调试

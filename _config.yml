@@ -25,7 +25,7 @@ source_dir: source
 public_dir: public
 tag_dir: tags
 archive_dir: archives
-category_dir: categories
+category_dir: '/'
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
@@ -67,6 +67,10 @@ index_generator:
 # Category & Tag
 default_category: uncategorized
 category_map:
+  博客正文: mainblog
+  代码记录: code
+  博客素材: material
+  错误记录: errors
 tag_map:
 
 # Metadata elements
