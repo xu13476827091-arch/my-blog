@@ -81,7 +81,7 @@ let s3: string = `hello`
 单引号和双引号基本没有区别；反引号是模板字符串，可以插值：
 
 ```ts
-let name = '小明'
+let name = '阳'
 let msg = `你好，${name}`
 ```
 

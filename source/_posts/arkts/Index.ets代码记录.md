@@ -56,7 +56,7 @@ struct Index {
         //和单引号基本一致，这两种基本没什么区别，选哪一种主要是看个人喜好，项目里最好统一风格
         let s3:string = `hello,this is demo`;//这个反单引号在键盘的左上角
         //支持插值
-        let name = '小明';
+        let name = '阳';
         let msg = `你好，${name}`;
 
         //这种方式比用+拼接更方便
