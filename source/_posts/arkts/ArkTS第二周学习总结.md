@@ -1,22 +1,23 @@
 ---
-title: ArkTS 第二周学习总结：函数、参数与函数类型
-date: 2026-12-23 22:30:00
+title: ArkTS 第二周学习总结：函数、类与多态
+date: 2026-12-24 19:40:00
 tags:
   - ArkTS
   - 函数
+  - 面向对象
 categories:
   - 博客正文
 ---
 
-# ArkTS 第二周学习总结：函数、参数与函数类型
+# ArkTS 第二周学习总结：函数、类与多态
 
 > 接着上一篇《ArkTS 第一周学习总结：从变量、数组到 DevEco 调试》
-> 记录时间：2026-12-23
+> 记录时间：2026-12-24
 > 项目：`arktsdemo1`
 
-第一周主要在熟悉变量、字符串、数组、枚举、联合类型和 DevEco 的调试方式。这一周开始把重点放到函数上：函数怎么写、参数怎么传、调用时会发生什么，以及函数作为值传给另一个函数时怎么理解。
+第一周主要在熟悉变量、字符串、数组、枚举、联合类型和 DevEco 的调试方式。这一周前半段把重点放到函数上：函数怎么写、参数怎么传、调用时会发生什么，以及函数作为值传给另一个函数时怎么理解；后半段开始学类和对象，并继续学到继承、方法重写、方法重载和多态。
 
-和上一周一样，我没有做复杂页面，而是在 `FunctionPage` 里放几个按钮，点击后执行不同的函数，再用 `console.log` 看结果。这样能把语法、调用过程和日志对应起来。
+和上一周一样，我没有做复杂页面，而是在 `FunctionPage` 和 `ObjectDemoPage` 里放几个按钮，点击后执行不同的代码，再用 `console.log` 看结果。这样能把语法、调用过程和日志对应起来。
 
 ## 一、函数的基本格式
 
@@ -372,7 +373,206 @@ while (index < arr.length) {
 }
 ```
 
-## 九、调试时踩过的坑
+## 九、类和对象
+
+学完函数后，开始把一组相关的数据和操作放进一个类里。
+
+```ts
+export class Employee {
+  name: string
+  sex: string
+  sal: number
+  comm: number
+
+  constructor(name: string, sex: string, sal: number, comm: number) {
+    this.name = name
+    this.sex = sex
+    this.sal = sal
+    this.comm = comm
+  }
+
+  show(): void {
+    console.log('xu', this.name, this.sex, this.sal, this.comm)
+  }
+
+  getIncome(): number {
+    return this.sal + this.comm
+  }
+}
+```
+
+`class` 是模板，`new Employee(...)` 才会创建对象：
+
+```ts
+let emp = new Employee('阳', '男', 8000, 0)
+
+emp.show()
+console.log('xu', '收入', emp.getIncome())
+```
+
+我这一周理解到的几个点：
+
+- 字段描述对象的状态，方法描述对象的行为；
+- 构造方法 `constructor` 用来初始化字段；
+- `this` 指当前这个对象；
+- `export` 让其他文件可以使用这个类，`import` 负责引入；
+- `getIncome()` 只有写了 `return` 才有返回值；
+- `public` 是默认的访问修饰符；`private` 只能在类内部访问，`protected` 留给继承使用。
+
+我还写了 `setSal` 和 `getsal`，练习通过方法访问字段。`getsal()` 只是返回工资，不会自动打印；要写：
+
+```ts
+console.log('xu', emp.getsal())
+```
+
+## 十、继承、重写与多态
+
+接着让不同的员工类型继承同一个父类：
+
+```ts
+export class Programmer extends Employee {
+  override getIncome(): number {
+    return this.sal + this.comm + 1500
+  }
+}
+
+export class Manager extends Employee {
+  override getIncome(): number {
+    return this.sal + this.comm + 5000
+  }
+}
+
+export class Tester extends Employee {
+  override getIncome(): number {
+    return this.sal + this.comm + 800
+  }
+}
+
+export class Fronter extends Employee {
+}
+```
+
+`extends` 表示继承。`Programmer`、`Manager`、`Tester` 重写了 `getIncome`，`Fronter` 没有重写，直接使用父类的版本。
+
+### 1. super 的作用
+
+子类写构造方法时，用 `super(...)` 调用父类构造方法：
+
+```ts
+constructor(name: string, sex: string, sal: number, comm: number) {
+  super(name, sex, sal, comm)
+}
+```
+
+重写方法时，也可以用：
+
+```ts
+override getIncome(): number {
+  return super.getIncome() + 1500
+}
+```
+
+这里的 `super.getIncome()` 是调用父类的实现，不是创建另一个父类对象。
+
+### 2. 构造顺序
+
+创建子类对象时：
+
+```text
+先执行父类部分
+再执行子类部分
+```
+
+整个过程中只有一个子类对象。`super` 必须在 `this` 之前调用。
+
+### 3. 多态
+
+```ts
+let e: Employee = new Programmer('xu', '男', 9000, 100)
+console.log('xu', '收入', e.getIncome())
+```
+
+变量类型是 `Employee`，实际对象是 `Programmer`，调用 `getIncome()` 时会执行 `Programmer` 的重写版本。
+
+这和 C++ 的虚函数思路接近：父类类型的引用可以指向子类对象，具体执行哪个方法看实际对象。C++ 用 `virtual` 和 `override`，ArkTS 用 `extends`、`override` 和 `super`。
+
+## 十一、方法重载和多态的区别
+
+这一部分容易把“重载”和“重写/多态”混在一起。
+
+我一开始在 `Cooker` 里写了三个重载签名：
+
+```ts
+export class Cooker {
+  cook(food: Fish): void;
+  cook(food: Vegetable): void;
+  cook(food: Pig): void;
+
+  cook(food: Pig | Fish | Vegetable): void {
+  }
+}
+```
+
+然后调用：
+
+```ts
+let cook = new Cooker()
+cook.cook(new Fish())
+cook.cook(new Pig())
+cook.cook(new Vegetable())
+```
+
+这里的 `cook(food: Fish)`、`cook(food: Pig)` 是**方法重载**，不是重写。当前 ArkTS 对自定义对象类型的重载支持有限，实际只匹配到第一个签名，所以 `Pig` 和 `Vegetable` 会报错；而且实现方法体是空的，即使调用成功也不会输出内容。
+
+真正要演示多态，应该让 `cook` 接收父类：
+
+```ts
+export class Food {
+  beCook(): void {
+  }
+}
+
+export class Fish extends Food {
+  override beCook(): void {
+    console.log('Fish')
+  }
+}
+
+export class Pig extends Food {
+  override beCook(): void {
+    console.log('Pig')
+  }
+}
+
+export class Vegetable extends Food {
+  override beCook(): void {
+    console.log('素菜')
+  }
+}
+
+export class Cooker {
+  cook(food: Food): void {
+    food.beCook()
+  }
+}
+```
+
+调用时：
+
+```ts
+cook.cook(new Fish())
+cook.cook(new Pig())
+cook.cook(new Vegetable())
+```
+
+这时 `cook` 的参数是父类 `Food`，执行 `food.beCook()` 时根据实际对象调用对应的重写方法，这才是运行时多态。
+
+```text
+重载 overload：同一个类里，同名不同参数，编译期选择
+重写 override：子类重新定义父类方法，运行时按实际对象选择
+```
+
+## 十二、调试时踩过的坑
 
 ### 1. 只看 UI 找不到 `console.log`
 
@@ -417,29 +617,33 @@ console.log(ret)
 
 改完代码后如果结果没有变化，先保存并刷新 Previewer，再清空日志重新点击按钮。之前 `getArea` 的 200 和函数调用的结果看不到，最后确认都是运行状态或日志过滤的问题。
 
-## 十、代码记录
+## 十三、代码记录
 
 这一周的完整页面代码已经放在 `ArkTS\代码记录`：
 
 - `Index.ets`：数字类型、进制、字符串；
 - `signPage.ets`：运算符、分支、循环、异常处理；
 - `FunctionPage.ets`：函数调用、箭头函数、函数类型、Rest 参数、默认参数、可选参数和按钮回调。
+- `Employee.ets`：类和子类，包括 `Employee`、`Programmer`、`Manager`、`Tester`、`Fronter`；
+- `ObjectDemoPage.ets`：创建父类和子类对象的页面示例。
 
 博客里的代码是节选，完整版本以代码记录为准。
 
-## 十一、这一周的总结
+## 十四、这一周的总结
 
 这一周主要学了：
 
-- 函数的基本格式；
-- 函数调用和调用栈；
+- 函数的基本格式、调用栈和参数；
 - 默认参数、可选参数、Rest 参数；
 - 箭头函数和回调；
 - 函数类型、函数引用和函数调用的区别；
-- 组件里的 `this`；
+- 类、对象、字段、方法、构造方法和 `this`；
+- `public` / `private` / `protected` 和 `export` / `import`；
+- 继承、`super`、方法重写和多态；
+- 方法重载和方法重写的区别；
 - `while` 循环的退出条件；
 - `console.log`、HiLog 过滤和 Previewer 的调试问题。
 
-目前最大的体会是：ArkTS 的函数不只“语法和 C 不一样”，它还涉及函数值、回调、类型别名和 `this`。但把 C 的函数指针概念拿过来对照，能帮助理解“函数名不加括号是引用，加括号才是调用”。
+目前最大的体会是：ArkTS 的函数不只“语法和 C 不一样”，它还涉及函数值、回调、类型别名和 `this`；类这一部分又继续接到继承、重写和多态。把 C 的函数指针、C++ 的虚函数拿来对照，能帮助理解函数引用和方法重写，但 ArkTS 的对象类型重载仍有自己的限制，需要以编译器结果为准。
 
-下一周继续把函数类型和回调写进实际的按钮、组件事件里，再补上组件状态变化和异步相关内容。
+接下来继续学抽象类、接口、组件状态和异步相关内容，并把这些内容放到实际的按钮和页面事件里。
